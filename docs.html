@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documentacion Tecnica - Sistema Huellitas</title>
+  <meta name="description" content="Informe tecnico del Sistema Web Huellitas - Proyecto de Grado UNIFRANZ 2026." />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/docs.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top" id="navbar">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <i class="bi bi-heart-fill" style="color:var(--coral);font-size:1.05rem;"></i>
+      Huellitas
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Menu">
+      <i class="bi bi-list" style="font-size:1.5rem;color:var(--ink);"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-center gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-arrow-left me-1"></i>Landing Page</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#modulos">Modulos</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#reportar">Demo</a></li>
+        <li class="nav-item"><a class="nav-link nav-active" href="#"><i class="bi bi-file-earmark-text me-1"></i>Documentacion</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="doc-hero" style="margin-top:66px;">
+  <div class="container">
+    <div class="doc-hero__badge">
+      <i class="bi bi-file-earmark-text"></i>
+      Informe Tecnico &middot; Proyecto de Grado
+    </div>
+    <h1 class="doc-hero__title">
+      Sistema Web para Perros y Gatos<br>
+      Extraviados <em>con Reconocimiento Visual</em>
+    </h1>
+    <p class="doc-hero__sub">Caso: Albergue "Huellitas" &middot; Universidad Privada Franz Tamayo &middot; El Alto, Bolivia &middot; 2026</p>
+    <div class="credit-row">
+      <div class="credit-pill">
+        <div class="credit-pill__icon"><i class="bi bi-person-fill"></i></div>
+        <div>
+          <div class="credit-pill__label">Postulante</div>
+          <div class="credit-pill__value">Liz Madison Chirinos Cusi</div>
+        </div>
+      </div>
+      <div class="credit-pill">
+        <div class="credit-pill__icon"><i class="bi bi-mortarboard-fill"></i></div>
+        <div>
+          <div class="credit-pill__label">Tutor</div>
+          <div class="credit-pill__value">Ing. Javier Elvis Canqui Llusco</div>
+        </div>
+      </div>
+      <div class="credit-pill">
+        <div class="credit-pill__icon"><i class="bi bi-building"></i></div>
+        <div>
+          <div class="credit-pill__label">Carrera</div>
+          <div class="credit-pill__value">Ingenieria de Sistemas</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DOCS -->
+<div class="docs-wrapper">
+  <div class="container">
+
+    <div class="tabs-bar" role="tablist">
+      <button class="tab-btn active" role="tab" data-tab="cap1"><i class="bi bi-1-circle me-1"></i>Capitulo 1: Introductorio</button>
+      <button class="tab-btn" role="tab" data-tab="cap2"><i class="bi bi-2-circle me-1"></i>Capitulo 2: Teorico</button>
+      <button class="tab-btn" role="tab" data-tab="cap3"><i class="bi bi-3-circle me-1"></i>Capitulo 3: Desarrollo</button>
+      <button class="tab-btn" role="tab" data-tab="rtm"><i class="bi bi-table me-1"></i>Matriz RTM</button>
+    </div>
+
+    <!-- CAP 1 -->
+    <div class="tab-panel active" id="cap1">
+
+      <div class="doc-section">
+        <h2 class="doc-section__title"><span class="title-icon"><i class="bi bi-book"></i></span>1.1 Introduccion</h2>
+        <p>Este proyecto esta orientado a mejorar la busqueda e identificacion de perros y gatos perdidos o encontrados. En La Paz y El Alto la perdida de mascotas es muy frecuente y se opta por metodos tradicionales, como publicaciones en redes sociales o carteles, que resultan poco eficientes por la desorganizacion de la informacion y la dificultad para detectar coincidencias.</p>
+        <p>El Albergue Huellitas quiere ayudar a que las mascotas se reencuentren con sus duenos. El sistema propuesto permite registrarse, publicar mascotas extraviadas o encontradas, subir imagenes y realizar busquedas con filtros especificos. Como elemento innovador se integra <strong>YOLOv8</strong> para detectar similitudes visuales entre animales.</p>
+        <div class="doc-callout">
+          <div class="callout-icon"><i class="bi bi-cpu"></i></div>
+          <p class="callout-text"><strong>Stack tecnologico:</strong> HTML + CSS + JavaScript (React) para el frontend &middot; Python con Ultralytics YOLOv8 para el backend e IA &middot; PostgreSQL para la base de datos.</p>
+        </div>
+      </div>
+
+      <div class="doc-section">
+        <h2 class="doc-section__title"><span class="title-icon"><i class="bi bi-exclamation-triangle"></i></span>1.2 Planteamiento del Problema</h2>
+        <div class="doc-card doc-card--problem">
+          <h3><i class="bi bi-search me-2"></i>Situacion problematica</h3>
+          <p style="margin:0;font-size:.86rem;">La plataforma mas usada para publicar mascotas perdidas es Facebook, con comunidades dedicadas. Sin embargo, estas dependen de que las personas reconozcan al animal y compartan la publicacion, lo que reduce la probabilidad de encontrar coincidencias. Las publicaciones se pierden en grandes volumenes de informacion diaria.</p>
+        </div>
+        <div class="doc-callout">
+          <div class="callout-icon"><i class="bi bi-question-circle"></i></div>
+          <p class="callout-text"><strong>Formulacion del problema:</strong> Como optimizar la busqueda de mascotas domesticas (perros y gatos), extraviadas y encontradas, para que se reencuentren con sus duenos?</p>
+        </div>
+      </div>
+
+      <div class="doc-section">
+        <h2 class="doc-section__title"><span class="title-icon"><i class="bi bi-bullseye"></i></span>1.3 Objetivos</h2>
+        <div class="doc-card doc-card--highlight mb-3">
+          <h3 style="font-size:.88rem;"><i class="bi bi-star-fill me-2" style="color:var(--purple);"></i>Objetivo General</h3>
+          <p style="margin:0;font-size:.86rem;">Implementar un sistema web que registre y realice busquedas con reconocimiento visual de mascotas domesticas (perros y gatos) extraviadas y encontradas, para que el Albergue "Huellitas" pueda reunirlas con sus respectivos duenos.</p>
+        </div>
+        <h3 class="doc-subsection"><i class="bi bi-list-check me-1"></i>Objetivos Especificos</h3>
+        <div class="obj-list">
+          <div class="obj-item"><span class="obj-num">OE-01</span><p>Desarrollar el modulo de adopciones para visualizar mascotas disponibles en el Albergue, mostrando informacion e imagenes de cada animal.</p></div>
+          <div class="obj-item"><span class="obj-num">OE-02</span><p>Disenar el modulo de publicaciones para que el albergue y los usuarios puedan registrar avisos de mascotas perdidas o encontradas.</p></div>
+          <div class="obj-item"><span class="obj-num">OE-03</span><p>Anadir modulo de busqueda avanzada con filtros por raza, sexo, color, zona, fecha y ubicacion.</p></div>
+          <div class="obj-item"><span class="obj-num">OE-04</span><p>Integrar el modulo de reconocimiento visual mediante YOLO para detectar posibles coincidencias entre publicaciones registradas.</p></div>
+          <div class="obj-item"><span class="obj-num">OE-05</span><p>Desarrollar modulo de notificaciones automaticas cuando el sistema detecte coincidencias entre mascotas extraviadas y encontradas.</p></div>
+          <div class="obj-item"><span class="obj-num">OE-06</span><p>Integrar modulo de comunicacion interna mediante chat para facilitar el contacto entre usuarios.</p></div>
+          <div class="obj-item"><span class="obj-num">OE-07</span><p>Administrar la base de datos en PostgreSQL para usuarios, mascotas, publicaciones y coincidencias generadas por el sistema.</p></div>
+        </div>
+      </div>
+
+      <div class="doc-section">
+        <h2 class="doc-section__title"><span class="title-icon"><i class="bi bi-diagram-3"></i></span>1.3.3 Alcance del Sistema</h2>
+        <div class="row g-3">
+          <div class="col-md-6 col-lg-4">
+            <div class="just-card h-100">
+              <div class="just-card__icon"><i class="bi bi-house-door"></i></div>
+              <h4>Modulo de Inicio</h4>
+              <p>Interfaz principal con publicaciones recientes, acceso rapido a busqueda y registro de mascotas con experiencia navegable e intuitiva.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="just-card h-100">
+              <div class="just-card__icon"><i class="bi bi-people"></i></div>
+              <h4>Modulo de Usuarios</h4>
+              <p>Registro, autenticacion segura y perfil editable con historial completo de publicaciones realizadas.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="just-card h-100">
+              <div class="just-card__icon"><i class="bi bi-megaphone"></i></div>
+              <h4>Modulo de Mascotas</h4>
+              <p>Registro de mascotas perdidas o encontradas con formulario detallado: nombre, especie, raza, color, tamano, ubicacion y fotos.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="just-card h-100">
+              <div class="just-card__icon"><i class="bi bi-eye"></i></div>
+              <h4>Modulo YOLO</h4>
+              <p>Analisis visual automatico de imagenes. Genera listado de coincidencias ordenadas por porcentaje de similitud visual.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="just-card h-100">
+              <div class="just-card__icon"><i class="bi bi-bell"></i></div>
+              <h4>Modulo de Notificaciones</h4>
+              <p>Alertas automaticas cuando se detecta una coincidencia visual o hay actividad nueva relacionada con las publicaciones del usuario.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="just-card h-100">
+              <div class="just-card__icon"><i class="bi bi-chat-dots"></i></div>
+              <h4>Modulo de Chat</h4>
+              <p>Canal de contacto directo entre usuarios sin exponer datos personales. Coordina reencuentros dentro de la plataforma.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="doc-section">
+        <h2 class="doc-section__title"><span class="title-icon"><i class="bi bi-slash-circle"></i></span>1.4 Limites del Sistema</h2>
+        <div class="limits-grid">
+          <div class="limit-item limit-item--out">
+            <div class="limit-icon"><i class="bi bi-x-circle-fill"></i></div>
+            <p>Solo perros y gatos &mdash; excluye otras especies</p>
+          </div>
+          <div class="limit-item limit-item--out">
+            <div class="limit-icon"><i class="bi bi-x-circle-fill"></i></div>
+            <p>Sin geolocalizacion en tiempo real ni seguimiento GPS</p>
+          </div>
+          <div class="limit-item limit-item--out">
+            <div class="limit-icon"><i class="bi bi-x-circle-fill"></i></div>
+            <p>Requiere conexion a internet &mdash; sin modo offline</p>
+          </div>
+          <div class="limit-item limit-item--warn">
+            <div class="limit-icon"><i class="bi bi-exclamation-triangle-fill"></i></div>
+            <p>El reconocimiento visual no garantiza identificacion exacta; depende de la calidad de imagen</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="doc-section">
+        <h2 class="doc-section__title"><span class="title-icon"><i class="bi bi-lightbulb"></i></span>1.5 Justificacion</h2>
+        <div class="just-grid">
+          <div class="just-card">
+            <div class="just-card__icon"><i class="bi bi-mortarboard"></i></div>
+            <h4>Academica</h4>
+            <p>Demuestra conocimientos de desarrollo web, bases de datos, inteligencia artificial y analisis de sistemas aplicados a un problema real.</p>
+          </div>
+          <div class="just-card">
+            <div class="just-card__icon"><i class="bi bi-cash-coin"></i></div>
+            <h4>Economica</h4>
+            <p>Desarrollado con herramientas de software libre y codigo abierto. El albergue solo costea anualmente hosting y dominio.</p>
+          </div>
+          <div class="just-card">
+            <div class="just-card__icon"><i class="bi bi-globe-americas"></i></div>
+            <h4>Social</h4>
+            <p>Beneficia a duenos de mascotas, personas que encuentren animales y la comunidad en general, fomentando la participacion ciudadana.</p>
+          </div>
+          <div class="just-card">
+            <div class="just-card__icon"><i class="bi bi-gear"></i></div>
+            <h4>Tecnica</h4>
+            <p>Integra YOLOv8 (Ultralytics) para reconocimiento visual, combinado con Python, React y PostgreSQL en arquitectura escalable.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="doc-section">
+        <h2 class="doc-section__title"><span class="title-icon"><i class="bi bi-diagram-2"></i></span>1.6 Taxonomia del Sistema (Pressman)</h2>
+        <div class="taxo-grid">
+          <div class="taxo-card taxo-card--active">
+            <h4><i class="bi bi-globe me-1"></i>WebApp</h4>
+            <p>Aplicacion accesible desde cualquier navegador. Contenido dinamico, multiples usuarios simultaneos, base de datos PostgreSQL.</p>
+          </div>
+          <div class="taxo-card taxo-card--active">
+            <h4><i class="bi bi-cpu me-1"></i>Software de IA</h4>
+            <p>Modulo YOLO para reconocimiento de patrones visuales. Detecta similitudes morfologicas entre mascotas usando redes neuronales.</p>
+          </div>
+          <div class="taxo-card">
+            <h4><i class="bi bi-hdd me-1"></i>Software de Sistemas</h4>
+            <small>No aplica a este proyecto</small>
+          </div>
+          <div class="taxo-card">
+            <h4><i class="bi bi-graph-up me-1"></i>Software Cientifico</h4>
+            <small>No aplica a este proyecto</small>
+          </div>
+        </div>
+        <div class="doc-callout">
+          <div class="callout-icon"><i class="bi bi-pin-angle-fill"></i></div>
+          <p class="callout-text"><strong>Clasificacion final:</strong> "WebApp con modulo de Inteligencia Artificial orientada a la gestion y recuperacion de mascotas extraviadas mediante reconocimiento visual de imagenes."</p>
+        </div>
+      </div>
+
+    </div><!-- /cap1 -->
+
+    <!-- CAP 2 -->
+    <div class="tab-panel" id="cap2">
+
+      <div class="doc-section">
+        <h2 class="doc-section__title"><span class="title-icon"><i class="bi bi-eye"></i></span>2.1 YOLO &mdash; Reconocimiento Visual</h2>
+        <div class="doc-card doc-card--highlight">
+          <p style="margin:0;font-size:.86rem;"><strong>YOLO (You Only Look Once)</strong> es un algoritmo de deteccion de objetos basado en redes neuronales convolucionales (CNN). Procesa toda la imagen en una sola pasada, dividiendola en cuadriculas e identificando objetos mediante bounding boxes. Su arquitectura contiene 24 capas convolucionales, 4 de agrupamiento y 2 capas conectadas.</p>
+        </div>
+        <h3 class="doc-subsection"><i class="bi bi-list-ol me-1"></i>Algoritmo paso a paso</h3>
+        <div class="algo-steps">
+          <div class="algo-step">
+            <div class="algo-step__num">1</div>
+            <div>
+              <h4>Bloques Residuales</h4>
+              <p>Divide la imagen en celdas cuadriculadas NxN para localizar y predecir la clase de cada objeto detectado.</p>
+            </div>
+          </div>
+          <div class="algo-step">
+            <div class="algo-step__num">2</div>
+            <div>
+              <h4>Regresion de Caja Delimitadora</h4>
+              <p>Determina rectangulos (bounding boxes) alrededor de cada objeto. El vector de salida por caja es:</p>
+              <code>Y = [pc, bx, by, bh, bw, c1, c2]</code>
+            </div>
+          </div>
+          <div class="algo-step">
+            <div class="algo-step__num">3</div>
+            <div>
+              <h4>IOU &mdash; Interseccion Sobre Union</h4>
+              <p>Valor entre 0 y 1 que filtra cajas no relevantes. Solo se conservan las que superen el umbral definido.</p>
+              <code>IOU = area_interseccion / area_union</code>
+            </div>
+          </div>
+          <div class="algo-step">
+            <div class="algo-step__num">4</div>
+            <div>
+              <h4>Supresion No Maxima (NMS)</h4>
+              <p>Elimina detecciones redundantes, conservando unicamente la caja con mayor probabilidad para cada objeto detectado.</p>
+            </div>
+          </div>
+        </div>
+        <h3 class="doc-subsection"><i class="bi bi-cpu me-1"></i>Arquitectura de Capas</h3>
+        <div class="layer layer--pres">
+          <div class="d-flex flex-wrap align-items-center gap-2" style="font-size:.79rem;font-weight:600;">
+            <span class="badge" style="background:var(--purple);color:#fff;padding:.38rem .75rem;border-radius:8px;">448x448 RGB</span>
+            <i class="bi bi-arrow-right" style="color:var(--ink3);"></i>
+            <span class="badge" style="background:#fff;color:var(--ink2);border:1px solid var(--border);padding:.38rem .75rem;border-radius:8px;">Conv + MaxPool x2</span>
+            <i class="bi bi-arrow-right" style="color:var(--ink3);"></i>
+            <span class="badge" style="background:#fff;color:var(--ink2);border:1px solid var(--border);padding:.38rem .75rem;border-radius:8px;">Conv Layers x4</span>
+            <i class="bi bi-arrow-right" style="color:var(--ink3);"></i>
+            <span class="badge" style="background:#fff;color:var(--ink2);border:1px solid var(--border);padding:.38rem .75rem;border-radius:8px;">Conv Layers x2</span>
+            <i class="bi bi-arrow-right" style="color:var(--ink3);"></i>
+            <span class="badge" style="background:var(--violet);color:#fff;padding:.38rem .75rem;border-radius:8px;">Conn. 4096</span>
+            <i class="bi bi-arrow-right" style="color:var(--ink3);"></i>
+            <span class="badge" style="background:var(--coral);color:#fff;padding:.38rem .75rem;border-radius:8px;">Output 30</span>
+          </div>
+          <div class="layer__tech mt-2">24 capas convolucionales &middot; 4 agrupamiento &middot; 2 capas conectadas &middot; La capa final (30) contiene coordenadas, probabilidades y clases de cada objeto</div>
+        </div>
+      </div>
+
+      <div class="doc-section">
+        <h2 class="doc-section__title"><span class="title-icon"><i class="bi bi-kanban"></i></span>2.2 Metodologia Scrum</h2>
+        <p>Marco de gestion agil que organiza el trabajo en iteraciones (sprints) de 1 a 4 semanas. Promueve el aprendizaje continuo, la autoorganizacion y la mejora incremental del producto.</p>
+        <h3 class="doc-subsection"><i class="bi bi-people me-1"></i>Roles</h3>
+        <div class="scrum-grid">
+          <div class="scrum-role">
+            <div class="scrum-role__icon"><i class="bi bi-person-badge"></i></div>
+            <h4>Product Owner</h4>
+            <p>Representa los intereses del Albergue Huellitas. Prioriza y mantiene actualizado el Product Backlog.</p>
+          </div>
+          <div class="scrum-role">
+            <div class="scrum-role__icon"><i class="bi bi-shield-check"></i></div>
+            <h4>Scrum Master</h4>
+            <p>Guia al equipo con la metodologia. Organiza reuniones, elimina impedimentos y revisa los sprints.</p>
+          </div>
+          <div class="scrum-role">
+            <div class="scrum-role__icon"><i class="bi bi-code-slash"></i></div>
+            <h4>Desarrolladores</h4>
+            <p>Implementan las tareas del Sprint Backlog. Se autoorganizan para completar el incremento de cada sprint.</p>
+          </div>
+        </div>
+        <h3 class="doc-subsection"><i class="bi bi-archive me-1"></i>Artefactos</h3>
+        <div class="artifacts-grid">
+          <div class="artifact">
+            <div class="artifact__icon"><i class="bi bi-list-task"></i></div>
+            <h4>Product Backlog</h4>
+            <p>Lista ordenada de requisitos y tareas. Mantenida y priorizada por el Product Owner.</p>
+          </div>
+          <div class="artifact">
+            <div class="artifact__icon"><i class="bi bi-journal-text"></i></div>
+            <h4>Sprint Backlog</h4>
+            <p>Tareas seleccionadas para el sprint actual. El plan de trabajo concreto del equipo.</p>
+          </div>
+          <div class="artifact">
+            <div class="artifact__icon"><i class="bi bi-check2-circle"></i></div>
+            <h4>Incremento</h4>
+            <p>Producto funcional entregado al final de cada sprint. Debe cumplir la "Definicion de Hecho".</p>
+          </div>
+        </div>
+        <h3 class="doc-subsection"><i class="bi bi-arrow-repeat me-1"></i>Fases del Sprint</h3>
+        <div class="sprint-phases">
+          <div class="sprint-phase"><div class="sp-num">1</div><h4>Planificacion</h4><p>Define que tareas se abordaran y se prioriza el Sprint Backlog.</p></div>
+          <div class="sprint-phase"><div class="sp-num">2</div><h4>Ejecucion</h4><p>1 a 4 semanas de desarrollo con Daily Scrum de 15 minutos diarios.</p></div>
+          <div class="sprint-phase"><div class="sp-num">3</div><h4>Revision</h4><p>Presentacion del incremento a stakeholders y recopilacion de feedback.</p></div>
+          <div class="sprint-phase"><div class="sp-num">4</div><h4>Retrospectiva</h4><p>El equipo reflexiona sobre mejoras para el siguiente sprint.</p></div>
+        </div>
+      </div>
+
+      <div class="doc-section">
+        <h2 class="doc-section__title"><span class="title-icon"><i class="bi bi-journal-bookmark"></i></span>2.3 Glosario del Dominio</h2>
+        <dl class="glossary">
+          <div class="glossary-item"><dt>Mascota extraviada</dt><dd>Animal domestico (perro o gato) separado involuntariamente de su dueno. En BD: <code>tipo_estado = 'perdida'</code></dd></div>
+          <div class="glossary-item"><dt>Mascota encontrada</dt><dd>Animal hallado por una persona que desconoce la identidad de su dueno. En BD: <code>tipo_estado = 'encontrada'</code></dd></div>
+          <div class="glossary-item"><dt>Publicacion</dt><dd>Registro digital de una mascota extraviada o encontrada. Es la entidad central del sistema.</dd></div>
+          <div class="glossary-item"><dt>Coincidencia</dt><dd>Resultado del modulo YOLO al comparar vectores de caracteristicas visuales. Almacena <code>similitud_pct</code>.</dd></div>
+          <div class="glossary-item"><dt>Reconocimiento visual</dt><dd>Proceso en que YOLO analiza imagenes para detectar caracteristicas morfologicas y compararlas con registros existentes.</dd></div>
+          <div class="glossary-item"><dt>Vector YOLO</dt><dd>Representacion numerica de caracteristicas visuales extraidas de una imagen. Almacenado en <code>imagen.vector_yolo</code>.</dd></div>
+          <div class="glossary-item"><dt>Reencuentro</dt><dd>Evento exitoso en que una mascota extraviada es identificada y devuelta a su dueno gracias al sistema.</dd></div>
+          <div class="glossary-item"><dt>Albergue</dt><dd>Institucion que acoge temporalmente animales extraviados o abandonados. Opera como Administrador en el sistema.</dd></div>
+        </dl>
+      </div>
+
+      <div class="doc-section">
+        <h2 class="doc-section__title"><span class="title-icon"><i class="bi bi-shield"></i></span>2.4 Reglas de Negocio</h2>
+        <div class="rules-list">
+          <div class="rule"><span class="rule__id">RN-01</span><p>Solo los usuarios autenticados pueden registrar publicaciones de mascotas perdidas o encontradas.</p></div>
+          <div class="rule"><span class="rule__id">RN-02</span><p>El sistema solo acepta perros y gatos. Otras especies no son validas (ENUM restringido en la base de datos).</p></div>
+          <div class="rule"><span class="rule__id">RN-03</span><p>Una publicacion debe tener al menos una imagen para activar el modulo YOLO de reconocimiento visual.</p></div>
+          <div class="rule rule--highlight"><span class="rule__id">RN-04</span><p>YOLO genera notificacion automatica solo cuando la similitud supera el umbral de <strong>70%</strong> (<code>similitud_pct &gt;= 70</code>).</p></div>
+          <div class="rule"><span class="rule__id">RN-05</span><p>Un usuario no puede iniciar un chat consigo mismo. La conversacion requiere dos usuarios distintos.</p></div>
+          <div class="rule"><span class="rule__id">RN-06</span><p>El administrador puede moderar publicaciones inapropiadas mediante el campo <code>activa = 0</code>.</p></div>
+        </div>
+      </div>
+
+    </div><!-- /cap2 -->
+
+    <!-- CAP 3 -->
+    <div class="tab-panel" id="cap3">
+
+      <div class="doc-section">
+        <h2 class="doc-section__title"><span class="title-icon"><i class="bi bi-file-text"></i></span>3.1 Ingenieria de Requisitos</h2>
+        <h3 class="doc-subsection"><i class="bi bi-check2-all me-1"></i>Requisitos Funcionales</h3>
+        <div class="table-wrap">
+          <table class="doc-table">
+            <thead><tr><th>ID</th><th>Requisito</th><th>Descripcion</th><th>Prioridad</th></tr></thead>
+            <tbody>
+              <tr><td>RF1</td><td>Gestion de usuarios</td><td>Registro, login, logout, recuperacion de contrasena, edicion de perfil.</td><td><span class="prio prio--must">Must Have</span></td></tr>
+              <tr><td>RF2</td><td>Gestion de perfiles</td><td>Visualizar y actualizar informacion personal (nombre, telefono, correo, foto).</td><td><span class="prio prio--should">Should Have</span></td></tr>
+              <tr><td>RF3</td><td>Publicacion de mascotas</td><td>Registrar mascotas perdidas/encontradas con nombre, raza, color, descripcion, fecha, ubicacion e imagenes.</td><td><span class="prio prio--must">Must Have</span></td></tr>
+              <tr><td>RF4</td><td>Gestion de imagenes</td><td>Subir multiples imagenes por publicacion y procesarlas para analisis visual con YOLO.</td><td><span class="prio prio--must">Must Have</span></td></tr>
+              <tr><td>RF5</td><td>Busqueda y filtrado</td><td>Buscar mascotas por tipo, raza, color, ubicacion, fecha y sugerir coincidencias automaticas.</td><td><span class="prio prio--must">Must Have</span></td></tr>
+              <tr><td>RF6</td><td>Visualizacion de publicaciones</td><td>Listado de publicaciones y detalle completo de cada una con imagen, descripcion y ubicacion.</td><td><span class="prio prio--must">Must Have</span></td></tr>
+              <tr><td>RF7</td><td>Comunicacion</td><td>Chat interno entre usuarios y notificaciones automaticas de coincidencias detectadas.</td><td><span class="prio prio--should">Should Have</span></td></tr>
+              <tr><td>RF8</td><td>Administracion del sistema</td><td>Gestion de usuarios, eliminacion de publicaciones inapropiadas y supervision general.</td><td><span class="prio prio--should">Should Have</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="doc-subsection"><i class="bi bi-sliders me-1"></i>Requisitos No Funcionales</h3>
+        <div class="table-wrap">
+          <table class="doc-table">
+            <thead><tr><th>ID</th><th>Atributo</th><th>Descripcion</th><th>Prioridad</th></tr></thead>
+            <tbody>
+              <tr><td>RNF1</td><td>Usabilidad</td><td>Interfaz intuitiva y accesible para cualquier nivel tecnico de usuario.</td><td><span class="prio prio--must">Must Have</span></td></tr>
+              <tr><td>RNF2</td><td>Rendimiento</td><td>Tiempo de respuesta no mayor a 3 segundos por solicitud.</td><td><span class="prio prio--must">Must Have</span></td></tr>
+              <tr><td>RNF3</td><td>Seguridad</td><td>Contrasenas con hash, protocolos de autenticacion y barreras contra accesos no autorizados.</td><td><span class="prio prio--must">Must Have</span></td></tr>
+              <tr><td>RNF4</td><td>Disponibilidad</td><td>Operatividad 24/7 con planes de contingencia ante fallos tecnicos.</td><td><span class="prio prio--should">Should Have</span></td></tr>
+              <tr><td>RNF5</td><td>Escalabilidad</td><td>Arquitectura que permita crecimiento de usuarios y publicaciones sin degradacion del servicio.</td><td><span class="prio prio--should">Should Have</span></td></tr>
+              <tr><td>RNF6</td><td>Compatibilidad</td><td>Diseno responsive. Funciona en Chrome, Edge y Firefox en moviles y escritorio.</td><td><span class="prio prio--must">Must Have</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="doc-section">
+        <h2 class="doc-section__title"><span class="title-icon"><i class="bi bi-layers"></i></span>3.2 Arquitectura del Sistema</h2>
+        <div class="arch-3layer">
+          <div class="layer layer--pres">
+            <div class="layer__title"><i class="bi bi-palette me-1"></i>Capa de Presentacion</div>
+            <div class="layer__items">
+              <span>Login / Registro</span><span>Chat Interno</span><span>Panel Administrativo</span>
+              <span>Gestion Publicaciones</span><span>Busqueda Avanzada</span><span>Modulo Notificaciones</span>
+            </div>
+            <div class="layer__tech"><i class="bi bi-code-slash me-1"></i>HTML &middot; CSS &middot; JavaScript &middot; React</div>
+          </div>
+          <div class="layer-arrow"><i class="bi bi-arrow-down-up"></i></div>
+          <div class="layer layer--biz">
+            <div class="layer__title"><i class="bi bi-gear me-1"></i>Capa de Negocio</div>
+            <div class="layer__items">
+              <span>Controlador Usuarios</span><span>Controlador Mensajes</span><span>Controlador Reportes</span>
+              <span>Controlador Publicaciones</span><span>Controlador Mascotas</span><span>Controlador Coincidencias</span>
+            </div>
+            <div class="layer__tech"><i class="bi bi-braces me-1"></i>Python &middot; Flask &middot; Ultralytics YOLOv8</div>
+          </div>
+          <div class="layer-arrow"><i class="bi bi-arrow-down-up"></i></div>
+          <div class="layer layer--data">
+            <div class="layer__title"><i class="bi bi-database me-1"></i>Capa de Datos</div>
+            <div class="layer__items">
+              <span>T. Publicaciones</span><span>T. Imagenes</span><span>T. Coincidencias</span>
+              <span>T. Notificaciones</span><span>T. Conversaciones</span><span>T. Mensajes</span>
+              <span>T. Usuarios</span><span>T. Mascotas</span>
+            </div>
+            <div class="layer__tech"><i class="bi bi-server me-1"></i>PostgreSQL</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="doc-section">
+        <h2 class="doc-section__title"><span class="title-icon"><i class="bi bi-table"></i></span>3.3 Diccionario de Datos</h2>
+        <div class="entity-tabs__btns">
+          <button class="etab-btn active" data-entity="usuario">usuario</button>
+          <button class="etab-btn" data-entity="mascota">mascota</button>
+          <button class="etab-btn" data-entity="publicacion">publicacion</button>
+          <button class="etab-btn" data-entity="imagen">imagen</button>
+          <button class="etab-btn" data-entity="coincidencia">coincidencia</button>
+        </div>
+        <div class="entity-panel" id="ent-usuario">
+          <div class="table-wrap"><table class="doc-table"><thead><tr><th>Campo</th><th>Tipo</th><th>Restriccion</th></tr></thead><tbody>
+            <tr><td><span class="pk">PK</span>id_usuario</td><td><code>INT(11)</code></td><td>PRIMARY KEY</td></tr>
+            <tr><td>nombre_usuario</td><td><code>VARCHAR(100)</code></td><td>NOT NULL</td></tr>
+            <tr><td>correo</td><td><code>VARCHAR(100)</code></td><td>NOT NULL, UNIQUE</td></tr>
+            <tr><td>contrasena</td><td><code>VARCHAR(255)</code></td><td>NOT NULL (hash)</td></tr>
+            <tr><td>telefono</td><td><code>VARCHAR(20)</code></td><td>NULL</td></tr>
+            <tr><td>fecha_registro</td><td><code>DATETIME</code></td><td>NOT NULL</td></tr>
+            <tr><td><span class="fk">FK</span>id_rol</td><td><code>INT(11)</code></td><td>&rarr; rol.id_rol</td></tr>
+          </tbody></table></div>
+        </div>
+        <div class="entity-panel" id="ent-mascota" hidden>
+          <div class="table-wrap"><table class="doc-table"><thead><tr><th>Campo</th><th>Tipo</th><th>Restriccion</th></tr></thead><tbody>
+            <tr><td><span class="pk">PK</span>id_mascota</td><td><code>INT(11)</code></td><td>PRIMARY KEY</td></tr>
+            <tr><td>especie</td><td><code>ENUM('perro','gato')</code></td><td>NOT NULL</td></tr>
+            <tr><td>nombre</td><td><code>VARCHAR(100)</code></td><td>NULL</td></tr>
+            <tr><td>raza</td><td><code>VARCHAR(100)</code></td><td>NULL</td></tr>
+            <tr><td>color</td><td><code>VARCHAR(80)</code></td><td>NULL</td></tr>
+            <tr><td>tamano</td><td><code>ENUM('pequeno','mediano','grande')</code></td><td>NULL</td></tr>
+            <tr><td>descripcion_fisica</td><td><code>TEXT</code></td><td>NULL</td></tr>
+          </tbody></table></div>
+        </div>
+        <div class="entity-panel" id="ent-publicacion" hidden>
+          <div class="table-wrap"><table class="doc-table"><thead><tr><th>Campo</th><th>Tipo</th><th>Restriccion</th></tr></thead><tbody>
+            <tr><td><span class="pk">PK</span>id_publicacion</td><td><code>INT(11)</code></td><td>PRIMARY KEY</td></tr>
+            <tr><td><span class="fk">FK</span>id_usuario</td><td><code>INT(11)</code></td><td>&rarr; usuario.id_usuario</td></tr>
+            <tr><td><span class="fk">FK</span>id_mascota</td><td><code>INT(11)</code></td><td>&rarr; mascota.id_mascota</td></tr>
+            <tr><td>tipo_estado</td><td><code>ENUM('perdida','encontrada')</code></td><td>NOT NULL</td></tr>
+            <tr><td>descripcion</td><td><code>TEXT</code></td><td>NULL</td></tr>
+            <tr><td>ubicacion</td><td><code>VARCHAR(150)</code></td><td>NOT NULL</td></tr>
+            <tr><td>fecha_publicacion</td><td><code>DATETIME</code></td><td>NOT NULL</td></tr>
+            <tr><td>activa</td><td><code>TINYINT(1)</code></td><td>DEFAULT 1</td></tr>
+          </tbody></table></div>
+        </div>
+        <div class="entity-panel" id="ent-imagen" hidden>
+          <div class="table-wrap"><table class="doc-table"><thead><tr><th>Campo</th><th>Tipo</th><th>Restriccion</th></tr></thead><tbody>
+            <tr><td><span class="pk">PK</span>id_imagen</td><td><code>INT(11)</code></td><td>PRIMARY KEY</td></tr>
+            <tr><td><span class="fk">FK</span>id_publicacion</td><td><code>INT(11)</code></td><td>&rarr; publicacion.id_publicacion</td></tr>
+            <tr><td>url_imagen</td><td><code>VARCHAR(255)</code></td><td>NOT NULL</td></tr>
+            <tr><td>fecha_subida</td><td><code>DATETIME</code></td><td>NOT NULL</td></tr>
+            <tr><td>vector_yolo</td><td><code>TEXT</code></td><td>NULL &mdash; generado por YOLOv8</td></tr>
+          </tbody></table></div>
+        </div>
+        <div class="entity-panel" id="ent-coincidencia" hidden>
+          <div class="table-wrap"><table class="doc-table"><thead><tr><th>Campo</th><th>Tipo</th><th>Restriccion</th></tr></thead><tbody>
+            <tr><td><span class="pk">PK</span>id_coincidencia</td><td><code>INT(11)</code></td><td>PRIMARY KEY</td></tr>
+            <tr><td><span class="fk">FK</span>id_publicacion_1</td><td><code>INT(11)</code></td><td>&rarr; publicacion.id_publicacion</td></tr>
+            <tr><td><span class="fk">FK</span>id_publicacion_2</td><td><code>INT(11)</code></td><td>&rarr; publicacion.id_publicacion</td></tr>
+            <tr><td>similitud_pct</td><td><code>DECIMAL(5,2)</code></td><td>NOT NULL &mdash; umbral &ge; 70%</td></tr>
+            <tr><td>fecha_deteccion</td><td><code>DATETIME</code></td><td>NOT NULL</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+
+      <div class="doc-section">
+        <h2 class="doc-section__title"><span class="title-icon"><i class="bi bi-trophy"></i></span>3.4 Escenario Principal de Exito</h2>
+        <div class="doc-card doc-card--highlight mb-3">
+          <div class="d-flex flex-wrap gap-3" style="font-size:.84rem;">
+            <span><strong>Caso de uso:</strong> Busqueda por reconocimiento visual (YOLO)</span>
+            <span><strong>Actor principal:</strong> Usuario autenticado</span>
+            <span><strong>RF relacionados:</strong> RF4, RF5</span>
+          </div>
+        </div>
+        <div class="success-steps">
+          <div class="ss-step"><span class="ss-num">1</span><p>El usuario accede al modulo de reconocimiento visual desde el menu principal.</p></div>
+          <div class="ss-step"><span class="ss-num">2</span><p>Sube una fotografia de la mascota (JPG, PNG) mediante la interfaz de carga.</p></div>
+          <div class="ss-step"><span class="ss-num">3</span><p>El sistema valida formato, tamano y calidad minima de la imagen recibida.</p></div>
+          <div class="ss-step"><span class="ss-num">4</span><p>La imagen es enviada al modelo YOLOv8 para su analisis.</p></div>
+          <div class="ss-step ss-step--ai"><span class="ss-num">5</span><p>YOLO detecta caracteristicas visuales: especie, tamano aproximado, color predominante y rasgos fisicos.</p></div>
+          <div class="ss-step ss-step--ai"><span class="ss-num">6</span><p>El sistema convierte las caracteristicas en un vector de comparacion (<code>vector_yolo</code>).</p></div>
+          <div class="ss-step ss-step--ai"><span class="ss-num">7</span><p>Compara el vector generado con todas las imagenes almacenadas en PostgreSQL.</p></div>
+          <div class="ss-step"><span class="ss-num">8</span><p>Genera un listado de publicaciones ordenadas de mayor a menor porcentaje de similitud.</p></div>
+          <div class="ss-step"><span class="ss-num">9</span><p>Si la similitud supera el umbral del 70%: notificacion automatica a ambos usuarios involucrados.</p></div>
+          <div class="ss-step"><span class="ss-num">10</span><p>El usuario revisa coincidencias y puede iniciar el chat interno para coordinar el reencuentro.</p></div>
+        </div>
+      </div>
+
+    </div><!-- /cap3 -->
+
+    <!-- RTM -->
+    <div class="tab-panel" id="rtm">
+
+      <div class="doc-section">
+        <h2 class="doc-section__title"><span class="title-icon"><i class="bi bi-diagram-3"></i></span>Matriz de Trazabilidad RTM</h2>
+        <p>Cada Objetivo Especifico (OE) se conecta con su Requisito Funcional (RF), Caso de Uso (CU) y las entidades del DER correspondientes.</p>
+        <div class="table-wrap mb-4">
+          <table class="doc-table">
+            <thead><tr><th>OE</th><th>Objetivo Especifico</th><th>RF</th><th>Caso de Uso</th><th>Entidades DER</th></tr></thead>
+            <tbody>
+              <tr><td><span class="oe-badge">OE-01</span></td><td>Modulo de adopciones</td><td><code>RF-06</code></td><td>CU5. Visualizacion de publicaciones</td><td><code>mascota</code> <code>publicacion</code> <code>imagen</code></td></tr>
+              <tr><td><span class="oe-badge">OE-02</span></td><td>Modulo de publicaciones</td><td><code>RF-03</code></td><td>CU5. Registrar mascota perdida/encontrada</td><td><code>publicacion</code> <code>mascota</code> <code>imagen</code></td></tr>
+              <tr><td><span class="oe-badge">OE-03</span></td><td>Modulo de busqueda avanzada</td><td><code>RF-04</code></td><td>CU6. Busqueda y filtrado</td><td><code>mascota</code> <code>publicacion</code></td></tr>
+              <tr class="rtm-highlight"><td><span class="oe-badge oe-badge--ai">OE-04</span></td><td>Modulo de reconocimiento visual YOLO</td><td><code>RF-05</code></td><td>CU5. Registrar mascota (YOLO)</td><td><code>imagen</code> <code>coincidencia</code></td></tr>
+              <tr><td><span class="oe-badge">OE-05</span></td><td>Modulo de notificaciones automaticas</td><td><code>RF-07</code></td><td>CU6. Notificacion automatica</td><td><code>notificacion</code> <code>coincidencia</code></td></tr>
+              <tr><td><span class="oe-badge">OE-06</span></td><td>Modulo de comunicacion / chat</td><td><code>RF-07 / RF-08</code></td><td>CU6. Comunicacion</td><td><code>conversacion</code> <code>mensaje</code></td></tr>
+              <tr><td><span class="oe-badge">OE-07</span></td><td>Administrar base de datos PostgreSQL</td><td><code>RF-01&ndash;RF-08</code></td><td>CU7. Administracion del sistema</td><td><code>usuario</code> <code>rol</code> <code>publicacion</code> <code>mascota</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="doc-section">
+        <h2 class="doc-section__title"><span class="title-icon"><i class="bi bi-bar-chart"></i></span>Priorizacion MoSCoW</h2>
+        <div class="moscow-grid">
+          <div class="moscow-col moscow-col--must">
+            <h4><i class="bi bi-circle-fill me-1"></i>Must Have</h4>
+            <ul>
+              <li>RF-01 Registro y autenticacion</li>
+              <li>RF-03 Publicacion de mascotas</li>
+              <li>RF-04 Busqueda avanzada con filtros</li>
+              <li>RF-05 Reconocimiento visual YOLO</li>
+              <li>RF-08 Visualizacion de publicaciones</li>
+            </ul>
+          </div>
+          <div class="moscow-col moscow-col--should">
+            <h4><i class="bi bi-circle-fill me-1"></i>Should Have</h4>
+            <ul>
+              <li>RF-02 Gestion de perfil de usuario</li>
+              <li>RF-07 Notificaciones automaticas</li>
+            </ul>
+          </div>
+          <div class="moscow-col moscow-col--could">
+            <h4><i class="bi bi-circle-fill me-1"></i>Could Have</h4>
+            <ul>
+              <li>RF-06 Chat interno entre usuarios</li>
+            </ul>
+          </div>
+          <div class="moscow-col moscow-col--wont">
+            <h4><i class="bi bi-circle me-1"></i>Won't Have (v1)</h4>
+            <ul>
+              <li>RF-11 Geolocalizacion en tiempo real / GPS</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="doc-section">
+        <h2 class="doc-section__title"><span class="title-icon"><i class="bi bi-database"></i></span>Relaciones del DER &mdash; Cardinalidades</h2>
+        <div class="table-wrap">
+          <table class="doc-table">
+            <thead><tr><th>Tabla A</th><th>Relacion</th><th>Tabla B</th><th>Descripcion</th></tr></thead>
+            <tbody>
+              <tr><td><code>rol</code></td><td>1:N</td><td><code>usuario</code></td><td>Un rol tiene muchos usuarios</td></tr>
+              <tr><td><code>usuario</code></td><td>1:1</td><td><code>persona</code></td><td>Un usuario tiene exactamente un perfil personal</td></tr>
+              <tr><td><code>especie</code></td><td>1:N</td><td><code>raza</code></td><td>Una especie tiene muchas razas</td></tr>
+              <tr><td><code>persona</code></td><td>1:N</td><td><code>publicacion</code></td><td>Una persona hace muchas publicaciones</td></tr>
+              <tr><td><code>mascota</code></td><td>1:N</td><td><code>publicacion</code></td><td>Una mascota puede tener varias publicaciones</td></tr>
+              <tr><td><code>publicacion</code></td><td>1:N</td><td><code>imagen</code></td><td>Una publicacion tiene muchas imagenes</td></tr>
+              <tr class="row-accent"><td><code>publicacion</code></td><td>1:N</td><td><code>coincidencia</code></td><td>Una publicacion puede originar/recibir muchas coincidencias</td></tr>
+              <tr class="row-accent"><td><code>coincidencia</code></td><td>1:1</td><td><code>conversacion</code></td><td>Una coincidencia abre exactamente una conversacion</td></tr>
+              <tr><td><code>usuario</code></td><td>N:M</td><td><code>conversacion</code></td><td>Varios usuarios participan en varias conversaciones</td></tr>
+              <tr><td><code>conversacion</code></td><td>1:N</td><td><code>mensaje</code></td><td>Una conversacion tiene muchos mensajes</td></tr>
+              <tr><td><code>usuario</code></td><td>1:N</td><td><code>notificacion</code></td><td>Un usuario recibe muchas notificaciones</td></tr>
+              <tr><td><code>publicacion</code></td><td>1:N</td><td><code>adopcion</code></td><td>Una publicacion de adopcion recibe muchas solicitudes</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div><!-- /rtm -->
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-5">
+        <div class="footer__brand-name"><i class="bi bi-heart-fill" style="color:var(--coral);"></i>Huellitas</div>
+        <p style="font-size:.82rem;">Sistema Web para perros y gatos extraviados con reconocimiento visual inteligente.</p>
+        <p style="font-size:.76rem;color:rgba(255,255,255,.35);margin-top:.4rem;">Universidad Privada "Franz Tamayo" &middot; UNIFRANZ &middot; 2026</p>
+      </div>
+      <div class="col-6 col-md-3 footer-link-group">
+        <h4>Navegacion</h4>
+        <a href="index.html"><i class="bi bi-house me-1"></i>Landing Page</a>
+        <a href="index.html#modulos"><i class="bi bi-grid me-1"></i>Modulos</a>
+        <a href="index.html#reportar"><i class="bi bi-play-circle me-1"></i>Demo</a>
+        <a href="#"><i class="bi bi-file-earmark-text me-1"></i>Documentacion</a>
+      </div>
+      <div class="col-6 col-md-4 footer-link-group">
+        <h4>Proyecto de Grado</h4>
+        <p><i class="bi bi-person me-1"></i>Liz Madison Chirinos Cusi</p>
+        <p><i class="bi bi-mortarboard me-1"></i>Ing. Javier Elvis Canqui Llusco</p>
+        <p style="font-size:.77rem;color:rgba(255,255,255,.35);">El Alto, Bolivia &middot; 2026</p>
+      </div>
+    </div>
+    <div class="footer__bottom">Huellitas &middot; Proyecto de Grado 2026 &middot; El Alto, Bolivia &middot; Ingenieria de Sistemas &middot; UNIFRANZ</div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/docs.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

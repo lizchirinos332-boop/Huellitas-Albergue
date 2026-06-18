@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Huellitas – Sistema Web para Mascotas Extraviadas</title>
+  <meta name="description" content="Plataforma con reconocimiento visual por IA para encontrar mascotas perdidas y encontradas en La Paz y El Alto, Bolivia." />
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <!-- Google Fonts: Nunito + Poppins -->
+   <link rel="stylesheet" href="css/main.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav class="navbar navbar-expand-lg fixed-top" id="navbar">
+  <div class="container">
+    <a class="navbar-brand" href="#">
+      <i class="bi bi-heart-fill" style="color:var(--violet);font-size:1.2rem;"></i> Huellitas
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="#acerca">Acerca de</a></li>
+        <li class="nav-item"><a class="nav-link" href="#como-funciona">¿Cómo funciona?</a></li>
+        <li class="nav-item"><a class="nav-link" href="#modulos">Módulos</a></li>
+        <li class="nav-item">
+          <a class="nav-link nav-link--docs" href="docs.html">
+            <i class="bi bi-journal-text me-1"></i>Documentación
+          </a>
+        </li>
+      </ul>
+      <div class="d-flex gap-2 mt-2 mt-lg-0">
+        <button class="nav-link btn-nav-login" data-bs-toggle="modal" data-bs-target="#loginModal">
+          <i class="bi bi-box-arrow-in-right me-1"></i>Ingresar
+        </button>
+        <button class="nav-link btn-nav-register" data-bs-toggle="modal" data-bs-target="#registerModal">
+          <i class="bi bi-person-plus me-1"></i>Registrarse
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<header class="hero" style="padding-top:90px;">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <h1 class="hero__title">
+          Ayúdanos a traerlos<br>
+          <em>de vuelta a casa</em>
+        </h1>
+        <p class="hero__sub">
+          La plataforma con reconocimiento visual por IA (YOLOv8) para encontrar mascotas
+          perdidas y encontradas en La Paz y El Alto, Bolivia.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="#reportar" class="btn-hero-primary">
+            <i class="bi bi-plus-circle-fill"></i> Reportar mascota
+          </a>
+          <a href="#como-funciona" class="btn-hero-ghost">
+            <i class="bi bi-play-circle"></i> Ver cómo funciona
+          </a>
+        </div>
+      </div>
+       <div class="col-lg-6 d-flex justify-content-center">
+        <img src="img/descarga.jpg" alt="Mascota" class="img-fluid rounded-4 shadow" style="max-height:380px;object-fit:cover;" />
+       </div>
+    </div>
+  </div>
+</header>
+
+
+<!-- ── CTA BAND ── -->
+<section class="cta-band text-white text-center">
+  <div class="container">
+    <h2 class="mb-3">¿Perdiste o encontraste una mascota?</h2>
+    <p style="opacity:.85;font-size:1.05rem;margin-bottom:2rem;">Publica un reporte en 60 segundos y el sistema YOLO buscará coincidencias automáticamente</p>
+    <div class="d-flex gap-3 justify-content-center flex-wrap">
+      <a href="#reportar" class="btn-cta-white">
+        <i class="bi bi-plus-circle-fill"></i> Reportar ahora
+      </a>
+      <button class="btn-cta-white" data-bs-toggle="modal" data-bs-target="#registerModal">
+        <i class="bi bi-person-plus-fill"></i> Crear cuenta gratis
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ── ACERCA DE NOSOTROS ── -->
+<section class="about section-pad" id="acerca">
+  <div class="container">
+    <div class="row align-items-center g-5 mb-5">
+      <div class="col-lg-5">
+        <div class="about-hero-img">
+          <div style="text-align:center;">
+            <i class="bi bi-house-heart-fill" style="font-size:5rem;color:var(--purple);display:block;margin-bottom:.8rem;"></i>
+            <i class="bi bi-patch-heart-fill" style="font-size:2.5rem;color:var(--violet);margin:0 .4rem;"></i>
+            <i class="bi bi-heart-pulse-fill" style="font-size:2.5rem;color:var(--coral);margin:0 .4rem;"></i>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <p class="section-eyebrow">Quiénes somos</p>
+        <h2 class="section-title">Acerca de Huellitas</h2>
+        <p class="section-sub mt-2">
+          El Albergue "Huellitas" nació de la necesidad de conectar a las mascotas perdidas de La Paz y El Alto
+          con sus familias, utilizando tecnología de vanguardia para acelerar el reencuentro.
+        </p>
+        <p style="font-size:.9rem;color:var(--ink2);line-height:1.75;margin-top:.8rem;">
+          En La Paz y El Alto la pérdida de mascotas es muy frecuente. Los métodos tradicionales —carteles
+          y publicaciones en redes sociales— resultan poco eficientes por la desorganización de la información.
+          Nuestro sistema centraliza todo, añadiendo el poder del reconocimiento visual con IA para detectar
+          coincidencias automáticamente entre mascotas perdidas y encontradas.
+        </p>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="about-card">
+          <div class="about-card__icon"><i class="bi bi-bullseye" style="color:#fff;font-size:1.4rem;"></i></div>
+          <h3>Nuestra Misión</h3>
+          <p>
+            El Albergue "Huellitas" tiene como misión rescatar, proteger y brindar cuidado a animales
+            en situación de abandono o extravío, promoviendo el respeto y la responsabilidad hacia los
+            seres vivos. Fomentando la adopción responsable y el reencuentro entre mascotas perdidas
+            y sus dueños.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="about-card">
+          <div class="about-card__icon"><i class="bi bi-eye-fill" style="color:#fff;font-size:1.4rem;"></i></div>
+          <h3>Nuestra Visión</h3>
+          <p>
+            Ser una institución dedicada a encontrar hogares responsables para los animales del
+            albergue, logrando reunirlos con familias que les brinden cuidado, protección y alimentación
+            adecuada, y así contribuir a la disminución de perros y gatos en situación de calle.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CÓMO FUNCIONA ── -->
+<section class="how section-pad" id="como-funciona">
+  <div class="container">
+    <div class="text-center mb-5">
+      <p class="section-eyebrow">Proceso simple</p>
+      <h2 class="section-title">¿Cómo funciona?</h2>
+      <p class="section-sub mx-auto">Tres pasos para reunir a tu mascota con su familia</p>
+    </div>
+    <div class="row align-items-center g-3">
+      <div class="col-md">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-icon"><i class="bi bi-camera-fill" style="color:var(--purple);"></i></div>
+          <h3>Publica con fotos</h3>
+          <p>Sube imágenes de la mascota perdida o encontrada. Nuestro sistema analiza las fotos automáticamente con YOLOv8.</p>
+        </div>
+      </div>
+      <div class="col-auto step-arrow d-none d-md-flex">
+        <i class="bi bi-arrow-right-circle-fill" style="color:var(--violet);font-size:2rem;"></i>
+      </div>
+      <div class="col-md">
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-icon"><i class="bi bi-cpu-fill" style="color:var(--purple);"></i></div>
+          <h3>IA busca coincidencias</h3>
+          <p>El motor de reconocimiento visual compara tu caso con reportes similares, detectando coincidencias ≥ 70%.</p>
+        </div>
+      </div>
+      <div class="col-auto step-arrow d-none d-md-flex">
+        <i class="bi bi-arrow-right-circle-fill" style="color:var(--violet);font-size:2rem;"></i>
+      </div>
+      <div class="col-md">
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div class="step-icon"><i class="bi bi-people-fill" style="color:var(--purple);"></i></div>
+          <h3>Conéctate y reúnete</h3>
+          <p>Cuando hay coincidencias el sistema notifica a ambas partes y facilita el reencuentro por chat interno.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MÓDULOS ── -->
+<section class="modules section-pad" id="modulos">
+  <div class="container">
+    <div class="text-center mb-5">
+      <p class="section-eyebrow">Funcionalidades</p>
+      <h2 class="section-title">Módulos del sistema</h2>
+      <p class="section-sub mx-auto">Todo lo que necesitas para encontrar a tu mascota en un solo lugar</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-4">
+        <div class="module-card h-100">
+          <div class="module-card__icon"><i class="bi bi-house-door-fill" style="color:var(--purple);font-size:1.3rem;"></i></div>
+          <h3>Módulo de Inicio</h3>
+          <p>Página principal con publicaciones recientes, búsqueda rápida y acceso a las funcionalidades principales del sistema.</p>
+          <div class="module-tags">
+            <span class="module-tag">Publicaciones recientes</span>
+            <span class="module-tag">Búsqueda rápida</span>
+            <span class="module-tag">Filtros</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="module-card h-100">
+          <div class="module-card__icon"><i class="bi bi-person-fill" style="color:var(--purple);font-size:1.3rem;"></i></div>
+          <h3>Módulo de Usuarios</h3>
+          <p>Registro, autenticación segura, perfil editable, historial de publicaciones y recuperación de contraseña.</p>
+          <div class="module-tags">
+            <span class="module-tag">Registro</span>
+            <span class="module-tag">Login seguro</span>
+            <span class="module-tag">Perfil editable</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="module-card module-card--accent h-100">
+          <div class="module-card__icon"><i class="bi bi-heart-fill" style="color:#fff;font-size:1.3rem;"></i></div>
+          <h3>Módulo de Mascotas</h3>
+          <p>Registro de mascotas perdidas/encontradas con datos detallados: especie, raza, color, ubicación e imágenes.</p>
+          <div class="module-tags">
+            <span class="module-tag">Perros y gatos</span>
+            <span class="module-tag">Múltiples fotos</span>
+            <span class="module-tag">Editar/eliminar</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="module-card module-card--accent h-100">
+          <div class="module-card__icon"><i class="bi bi-cpu-fill" style="color:#fff;font-size:1.3rem;"></i></div>
+          <h3>Módulo YOLO</h3>
+          <p>Reconocimiento visual con YOLOv8 que analiza imágenes y detecta similitudes morfológicas entre mascotas automáticamente.</p>
+          <div class="module-tags">
+            <span class="module-tag">YOLOv8 · Ultralytics</span>
+            <span class="module-tag">Umbral ≥ 70%</span>
+            <span class="module-tag">Vector de similitud</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="module-card h-100">
+          <div class="module-card__icon"><i class="bi bi-bell-fill" style="color:var(--purple);font-size:1.3rem;"></i></div>
+          <h3>Módulo de Notificaciones</h3>
+          <p>Alertas automáticas cuando el sistema detecte coincidencias visuales o cuando haya actividad en tus publicaciones.</p>
+          <div class="module-tags">
+            <span class="module-tag">Automático</span>
+            <span class="module-tag">En tiempo real</span>
+            <span class="module-tag">Por coincidencia</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="module-card h-100">
+          <div class="module-card__icon"><i class="bi bi-wechat"></i></div>
+          <h3>Módulo de Chat</h3>
+          <p>Canal de comunicación directo entre usuarios para coordinar el reencuentro sin exponer datos de contacto personales.</p>
+          <div class="module-tags">
+            <span class="module-tag">Chat interno</span>
+            <span class="module-tag">Privado</span>
+            <span class="module-tag">En tiempo real</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="module-card h-100">
+          <div class="module-card__icon">🔍</div>
+          <h3>Búsqueda Avanzada</h3>
+          <p>Filtros por tipo, raza, color, tamaño, zona y fecha. Búsqueda por imagen usando reconocimiento visual con IA.</p>
+          <div class="module-tags">
+            <span class="module-tag">Filtros avanzados</span>
+            <span class="module-tag">Búsqueda por imagen</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="module-card h-100">
+          <div class="module-card__icon"><i class="bi bi-person-heart"></i></i></div>
+          <h3>Módulo de Adopciones</h3>
+          <p>Visualiza las mascotas disponibles en el albergue, solicita una adopción y da seguimiento a tu solicitud.</p>
+          <div class="module-tags">
+            <span class="module-tag">Solicitud online</span>
+            <span class="module-tag">Estado en tiempo real</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="module-card h-100">
+          <div class="module-card__icon"><i class="bi bi-shield-lock"></i></div>
+          <h3>Administración</h3>
+          <p>Panel de control para gestionar usuarios, moderar publicaciones, generar reportes estadísticos y supervisar el sistema.</p>
+          <div class="module-tags">
+            <span class="module-tag">Panel admin</span>
+            <span class="module-tag">Reportes CSV</span>
+            <span class="module-tag">Moderación</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand">🐾 Huellitas</div>
+        <p style="font-size:.88rem;line-height:1.7;">Sistema Web para perros y gatos extraviados con reconocimiento visual por inteligencia artificial.</p>
+        <p style="font-size:.75rem;color:rgba(255,255,255,.3);margin-top:.8rem;">
+          Universidad Privada "Franz Tamayo" · UNIFRANZ<br>
+          Carrera de Ingeniería de Sistemas · El Alto – Bolivia · 2026
+        </p>
+      </div>
+      <div class="col-lg-2">
+        <p class="footer-title">Navegación</p>
+        <a href="#acerca">Acerca de</a>
+        <a href="#como-funciona">¿Cómo funciona?</a>
+        <a href="#modulos">Módulos</a>
+        <a href="#roles">Roles</a>
+        <a href="#reportar">Reportar</a>
+      </div>
+      <div class="col-lg-3">
+        <p class="footer-title">Proyecto</p>
+        <p style="font-size:.85rem;margin-bottom:.2rem;"><strong style="color:rgba(255,255,255,.6);">Postulante:</strong></p>
+        <p style="font-size:.83rem;">Liz Madison Chirinos Cusi</p>
+        <p style="font-size:.85rem;margin-bottom:.2rem;margin-top:.5rem;"><strong style="color:rgba(255,255,255,.6);">Tutor:</strong></p>
+        <p style="font-size:.83rem;">Ing. Javier Elvis Canqui Llusco</p>
+      </div>
+      <div class="col-lg-3">
+        <p class="footer-title">Documentación</p>
+        <a href="INGENIERIA_DE_SISTEMAS_HUELLITAS_H4.pdf" download>
+          <i class="bi bi-file-earmark-pdf me-1"></i> Descargar PDF del proyecto
+        </a>
+        <a href="https://lizchirinos332-boop.github.io/albergue-huellitas/" target="_blank">
+          <i class="bi bi-globe me-1"></i> Landing Page estática
+        </a>
+        <div class="mt-3">
+          <button class="btn-cta-white" style="font-size:.8rem;padding:.5rem 1.2rem;" data-bs-toggle="modal" data-bs-target="#loginModal">
+            <i class="bi bi-box-arrow-in-right me-1"></i> Ingresar al sistema
+          </button>
+        </div>
+      </div>
+    </div>
+    <hr class="footer-hr">
+    <p class="footer-bottom text-center">Huellitas es una marca registrada · Proyecto de Grado 2026 · UNIFRANZ El Alto</p>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════════
+     MODAL INICIAR SESIÓN
+══════════════════════════════════════════════ -->
+<div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <div class="modal-brand">🐾 Huellitas</div>
+          <p class="modal-subtitle">Bienvenido de nuevo · Inicia sesión en Huellitas</p>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="loginForm" onsubmit="return false;">
+          <div class="mb-3">
+            <label class="modal-form-label">Nombre de usuario</label>
+            <input class="modal-input" type="text" id="loginUser" placeholder="Tu nombre de usuario" autocomplete="username">
+          </div>
+          <div class="mb-3">
+            <label class="modal-form-label d-flex justify-content-between">
+              Contraseña
+              <a href="#" style="font-size:.78rem;color:var(--purple);font-weight:600;text-decoration:none;" onclick="switchToForgot()">¿Olvidaste tu contraseña?</a>
+            </label>
+            <div class="password-wrap">
+              <input class="modal-input" type="password" id="loginPass" placeholder="Contraseña" autocomplete="current-password">
+              <button type="button" class="toggle-pw" onclick="togglePw('loginPass', this)">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+          </div>
+          <div class="d-flex align-items-center gap-2 mb-1">
+            <input type="checkbox" id="keepSession" class="form-check-input" style="width:16px;height:16px;border-color:var(--border);cursor:pointer;">
+            <label for="keepSession" class="form-check-label">Mantener sesión iniciada</label>
+          </div>
+          <button class="btn-modal-primary" type="submit">
+            <i class="bi bi-box-arrow-in-right me-2"></i>Iniciar Sesión
+          </button>
+        </form>
+        <div class="modal-switch-text">
+          ¿No tienes cuenta? <a onclick="switchModal('loginModal','registerModal')">Crear cuenta gratis</a>
+        </div>
+        <div class="text-center mt-3" style="font-size:.75rem;color:var(--ink3);">
+          <span>🐕</span> <span>🐈</span> <span>🐕</span> <span>🐈</span>
+          <p class="mt-1">Comunidad Huellitas · La Paz, Bolivia</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     MODAL RECUPERAR CONTRASEÑA
+══════════════════════════════════════════════ -->
+<div class="modal fade" id="forgotModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <div class="modal-brand">🐾 Huellitas</div>
+          <p class="modal-subtitle">Recupera el acceso a tu cuenta</p>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body text-center">
+        <div style="font-size:2.5rem;margin-bottom:.8rem;">🔑</div>
+        <h5 style="font-family:var(--font-display);font-weight:900;margin-bottom:.3rem;">¿Olvidaste tu contraseña?</h5>
+        <p style="font-size:.85rem;color:var(--ink2);margin-bottom:1.2rem;">Ingresa tu correo y te enviaremos un enlace de recuperación.</p>
+        <form onsubmit="return false;">
+          <div class="mb-3 text-start">
+            <label class="modal-form-label">Correo electrónico</label>
+            <input class="modal-input" type="email" placeholder="tu@correo.com">
+          </div>
+          <button class="btn-modal-primary" type="submit">
+            <i class="bi bi-send-fill me-2"></i>Enviar enlace de recuperación
+          </button>
+        </form>
+        <div class="modal-switch-text">
+          <a onclick="switchModal('forgotModal','loginModal')">← Volver al inicio de sesión</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     MODAL REGISTRO
+══════════════════════════════════════════════ -->
+<div class="modal fade" id="registerModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <div class="modal-brand">🐾 Huellitas</div>
+          <p class="modal-subtitle">Crea tu cuenta · Únete a nuestra comunidad</p>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-4">
+          <!-- Columna izquierda: beneficios -->
+          <div class="col-md-4 d-flex flex-column justify-content-center" style="background:var(--lavender2);border-radius:14px;padding:1.5rem;">
+            <h5 style="font-family:var(--font-display);font-weight:900;color:var(--purple);margin-bottom:1rem;">Únete a nuestra comunidad</h5>
+            <p style="font-size:.82rem;color:var(--ink2);margin-bottom:1.2rem;">Registra tu cuenta y ayuda a reunir mascotas con sus familias en La Paz y El Alto.</p>
+            <div style="font-size:.82rem;color:var(--ink2);">
+              <div class="d-flex gap-2 mb-2 align-items-start"><span>🔐</span><span>Cuenta segura y verificada</span></div>
+              <div class="d-flex gap-2 mb-2 align-items-start"><span>🤖</span><span>Publicación con análisis IA (YOLO)</span></div>
+              <div class="d-flex gap-2 mb-2 align-items-start"><span>💬</span><span>Chat directo para reencuentros</span></div>
+              <div class="d-flex gap-2 align-items-start"><span>💙</span><span>Totalmente gratuito</span></div>
+            </div>
+          </div>
+          <!-- Columna derecha: formulario -->
+          <div class="col-md-8">
+            <form id="registerForm" onsubmit="return false;">
+              <!-- Bloque 1: cuenta -->
+              <p style="font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:.8rem;">
+                <i class="bi bi-lock-fill me-1"></i> Datos de cuenta
+              </p>
+              <div class="row g-2 mb-3">
+                <div class="col-sm-6">
+                  <label class="modal-form-label">Usuario <span class="text-danger">*</span></label>
+                  <input class="modal-input" type="text" placeholder="Ej: juan_perez" required>
+                </div>
+                <div class="col-sm-6">
+                  <label class="modal-form-label">Correo electrónico <span class="text-danger">*</span></label>
+                  <input class="modal-input" type="email" placeholder="correo@ejemplo.com" required>
+                </div>
+                <div class="col-sm-6">
+                  <label class="modal-form-label">Contraseña <span class="text-danger">*</span></label>
+                  <div class="password-wrap">
+                    <input class="modal-input" type="password" id="regPass" placeholder="Mín. 6 caracteres" required>
+                    <button type="button" class="toggle-pw" onclick="togglePw('regPass', this)"><i class="bi bi-eye"></i></button>
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <label class="modal-form-label">Confirmar contraseña <span class="text-danger">*</span></label>
+                  <div class="password-wrap">
+                    <input class="modal-input" type="password" id="regPass2" placeholder="Repetir contraseña" required>
+                    <button type="button" class="toggle-pw" onclick="togglePw('regPass2', this)"><i class="bi bi-eye"></i></button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bloque 2: personal -->
+              <p style="font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:.8rem;">
+                <i class="bi bi-person-fill me-1"></i> Datos personales
+              </p>
+              <div class="row g-2 mb-3">
+                <div class="col-sm-4">
+                  <label class="modal-form-label">Nombre <span class="text-danger">*</span></label>
+                  <input class="modal-input" type="text" placeholder="Juan" required>
+                </div>
+                <div class="col-sm-4">
+                  <label class="modal-form-label">Ap. Paterno <span class="text-danger">*</span></label>
+                  <input class="modal-input" type="text" placeholder="Pérez" required>
+                </div>
+                <div class="col-sm-4">
+                  <label class="modal-form-label">Ap. Materno</label>
+                  <input class="modal-input" type="text" placeholder="López">
+                </div>
+                <div class="col-sm-4">
+                  <label class="modal-form-label">CI <span class="text-danger">*</span></label>
+                  <input class="modal-input" type="text" placeholder="7654321" required>
+                </div>
+                <div class="col-sm-4">
+                  <label class="modal-form-label">Teléfono</label>
+                  <input class="modal-input" type="tel" placeholder="77112233">
+                </div>
+                <div class="col-sm-4">
+                  <label class="modal-form-label">Ciudad</label>
+                  <select class="modal-input" style="appearance:auto;">
+                    <option value="">Seleccionar...</option>
+                    <option>La Paz</option>
+                    <option>El Alto</option>
+                  </select>
+                </div>
+                <div class="col-sm-4">
+                  <label class="modal-form-label">Zona / Barrio</label>
+                  <input class="modal-input" type="text" placeholder="Sopocachi">
+                </div>
+                <div class="col-sm-4">
+                  <label class="modal-form-label">Calle</label>
+                  <input class="modal-input" type="text" placeholder="Av. Arce">
+                </div>
+                <div class="col-sm-4">
+                  <label class="modal-form-label">Nº Exterior</label>
+                  <input class="modal-input" type="text" placeholder="1234">
+                </div>
+              </div>
+
+              <div class="d-flex align-items-center gap-2 mb-3">
+                <input type="checkbox" id="acceptTerms" class="form-check-input" style="width:16px;height:16px;cursor:pointer;" required>
+                <label for="acceptTerms" style="font-size:.8rem;color:var(--ink2);">
+                  Acepto los <a href="#" style="color:var(--purple);font-weight:600;">términos y condiciones</a> y la <a href="#" style="color:var(--purple);font-weight:600;">política de privacidad</a>
+                </label>
+              </div>
+
+              <button class="btn-modal-primary" type="submit">
+                <i class="bi bi-person-check-fill me-2"></i>Crear Cuenta
+              </button>
+            </form>
+            <div class="modal-switch-text">
+              ¿Ya tienes cuenta? <a onclick="switchModal('registerModal','loginModal')">Iniciar sesión</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>
